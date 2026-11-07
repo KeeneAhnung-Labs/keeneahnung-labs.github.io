@@ -489,8 +489,11 @@ h2 {
   display: block;
   margin-top: 0.38rem;
   color: var(--muted);
-  font-size: 0.59rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.045em;
+  line-height: 1.35;
 }
+
 
 .project-row > p {
   margin: 0;
@@ -510,11 +513,14 @@ h2 {
 
 .project-row > a {
   display: inline-flex;
+  gap: 0.35rem;
   min-height: 44px;
   align-items: center;
+  white-space: nowrap;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }
+
 
 .project-row > a:hover {
   color: var(--signal);
@@ -540,9 +546,10 @@ h2 {
   grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr) 130px;
   gap: clamp(2rem, 6vw, 5rem);
   align-items: center;
-  padding-block: clamp(5rem, 10vw, 9rem);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  margin-block: clamp(4rem, 8vw, 7rem);
+  padding: clamp(2.25rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+  color: var(--paper);
+  background: var(--ink);
 }
 
 .agent-stamp {
@@ -553,7 +560,7 @@ h2 {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--signal);
-  color: var(--signal);
+  color: var(--paper);
   font-size: clamp(0.72rem, 1.4vw, 0.94rem);
   letter-spacing: 0.12em;
   line-height: 1.9;
@@ -561,7 +568,7 @@ h2 {
 }
 
 .agent-stamp span:nth-child(2) {
-  color: var(--ink);
+  color: var(--paper);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 2.2em;
   font-style: italic;
@@ -571,6 +578,11 @@ h2 {
 
 .agent-copy .section-tag {
   margin-bottom: 1.7rem;
+  color: var(--paper-deep);
+}
+
+.agent-copy .section-tag span {
+  color: var(--paper);
 }
 
 .agent-copy h2 {
@@ -578,10 +590,30 @@ h2 {
   font-size: clamp(2.8rem, 5.7vw, 5.5rem);
 }
 
+
+.agent-copy h2 span {
+  color: var(--paper);
+}
+
 .agent-copy > p:not(.section-tag) {
   max-width: 39rem;
   margin-bottom: 1.5rem;
-  color: var(--ink-soft);
+  color: var(--paper-deep);
+}
+
+
+.agent-copy .text-link {
+  color: var(--paper);
+}
+
+.agent-copy .text-link:hover,
+.agent-copy .text-link:active {
+  color: var(--paper);
+  text-decoration-color: var(--signal);
+}
+
+.agent-copy .text-link:focus-visible {
+  outline-color: var(--paper);
 }
 
 .agent-side-note {
@@ -591,17 +623,17 @@ h2 {
   align-self: end;
   padding-left: 1rem;
   border-left: 2px solid var(--signal);
-  color: var(--muted);
-  font-size: 0.58rem;
+  color: var(--paper-deep);
+  font-size: 0.67rem;
+  letter-spacing: 0.06em;
 }
 
 .agent-side-note span:last-child {
   margin-top: 0.5rem;
-  color: var(--ink);
+  color: var(--paper);
   font-size: 0.67rem;
   letter-spacing: 0;
 }
-
 
 .site-footer {
   min-height: 150px;
