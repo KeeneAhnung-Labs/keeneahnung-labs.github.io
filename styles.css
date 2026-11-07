@@ -322,7 +322,7 @@ h2 span {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 137 / 134;
+  aspect-ratio: 1;
   object-fit: contain;
 }
 
