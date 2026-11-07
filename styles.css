@@ -1,17 +1,19 @@
 @charset "utf-8";
 
+/* Tokens: see DESIGN.md. Three inks sampled from the bear mark, two type families. */
 :root {
   color-scheme: light;
-  --paper: #f3eee4;
-  --paper-deep: #e8e1d4;
-  --ink: #191b19;
-  --ink-soft: #41453f;
-  --muted: #5a6056;
-  --line: #c9c1b4;
-  --forest: #27483b;
-  --signal: #a33d22;
+  --ink: #06111a;
+  --orange: #f85800;
+  --white: #f8f8f8;
+  --muted: #4a5560;
+  --muted-on-ink: #c3c9cf;
+  --rule: 3px;
   --measure: 1240px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --display: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  font-family: var(--sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -30,9 +32,9 @@ body {
   min-width: 320px;
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
-  font-size: 16px;
-  line-height: 1.55;
+  background: var(--white);
+  font-size: 17px;
+  line-height: 1.5;
 }
 
 a {
@@ -41,14 +43,21 @@ a {
 }
 
 a:focus-visible {
-  outline: 3px solid var(--signal);
-  outline-offset: 5px;
+  outline: var(--rule) solid var(--orange);
+  outline-offset: 4px;
 }
+
+/* Hover language: the text stays put, an orange bar appears under it. */
+a:active {
+  text-underline-offset: 0.12em;
+}
+
 a:hover,
 a:active {
-  color: var(--signal);
   text-decoration-line: underline;
-  text-underline-offset: 0.25em;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: var(--rule);
+  text-underline-offset: 0.3em;
 }
 
 .skip-link {
@@ -58,12 +67,23 @@ a:active {
   left: 0.75rem;
   padding: 0.7rem 1rem;
   transform: translateY(-150%);
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--ink);
+  background: var(--orange);
+  font-family: var(--mono);
 }
 
 .skip-link:focus {
   transform: translateY(0);
+}
+
+/* Full-bleed planes: every sheet runs edge to edge, content sits inside the measure. */
+.site-header,
+.hero,
+.manifesto,
+.work-section,
+.agent-section,
+.site-footer {
+  padding-inline: max(32px, calc((100% - var(--measure)) / 2));
 }
 
 .site-header,
@@ -71,138 +91,114 @@ a:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(calc(100% - 64px), var(--measure));
-  margin-inline: auto;
+  gap: 2rem;
 }
 
 .site-header {
-  min-height: 88px;
-  border-bottom: 1px solid var(--line);
+  min-height: 72px;
+  color: var(--white);
+  background: var(--ink);
 }
 
 .wordmark {
   display: inline-flex;
   gap: 0.7rem;
   align-items: center;
-  color: var(--ink);
-  font-size: 0.94rem;
-  font-weight: 750;
-  letter-spacing: -0.035em;
-  text-decoration: none;
   min-height: 44px;
-}
-.wordmark:hover,
-.wordmark:active {
-  color: var(--signal);
-  text-decoration-line: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
+  font-family: var(--display);
+  font-size: 0.9rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  text-transform: uppercase;
 }
 
 .wordmark-mark {
   display: block;
   flex: none;
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 2.3rem;
+  height: 2.3rem;
   object-fit: contain;
 }
 
-.wordmark-light {
-  color: var(--muted);
-  font-weight: 450;
+.site-header .wordmark-light {
+  color: var(--orange);
 }
 
 .site-header nav {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(1rem, 3vw, 2.25rem);
+  gap: clamp(1rem, 3vw, 2.5rem);
   align-items: center;
   justify-content: flex-end;
-  padding-block: 1rem;
 }
 
+/* Label layer: mono, uppercase, tracked. The fine print on the sticker sheet. */
 .site-header nav a,
+.eyebrow,
+.section-tag,
+.project-name span,
+.project-number,
+.project-row > a,
+.project-note,
+.agent-side-note,
+.button,
 .text-link,
-.footer-link {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.28em;
+.footer-link,
+.hero-signoff,
+.brand-figure figcaption,
+.site-footer p {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .site-header nav a {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: var(--ink-soft);
-  font-size: 0.875rem;
+  color: var(--white);
   text-decoration: none;
-}
-
-.site-header nav a:hover,
-.site-header nav a:active,
-.text-link:hover,
-.text-link:active,
-.footer-link:hover,
-.footer-link:active {
-  color: var(--signal);
-  text-decoration-line: underline;
-  text-decoration-thickness: 2px;
+  white-space: nowrap;
 }
 
 .site-header nav .header-link {
-  color: var(--ink);
-  font-weight: 650;
   text-decoration: underline;
-  text-underline-offset: 0.28em;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: var(--rule);
+  text-underline-offset: 0.3em;
 }
 
-.hero,
-.manifesto,
-.work-section,
-.agent-section,
-.site-footer {
-  width: min(calc(100% - 64px), var(--measure));
-  margin-inline: auto;
+.site-header a:focus-visible,
+.agent-section a:focus-visible {
+  outline-color: var(--white);
 }
 
+/* Orange planes: an orange ring would vanish, so the ring turns ink. */
+.hero a:focus-visible,
+.project-foundation a:focus-visible {
+  outline-color: var(--ink);
+}
+
+/* Hero: the orange sheet. */
 .hero {
-  position: relative;
   display: grid;
-  min-height: min(780px, calc(100svh - 88px));
-  grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.96fr);
-  gap: clamp(2.5rem, 7vw, 7rem);
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  gap: clamp(2rem, 6vw, 6rem);
   align-items: center;
-  padding-block: clamp(4.75rem, 9vw, 8.5rem);
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  color: var(--ink);
+  background: var(--orange);
 }
 
 .hero-copy {
-  max-width: 660px;
-}
-
-.eyebrow,
-.section-tag,
-.project-name span,
-.project-number,
-.agent-side-note,
-.agent-stamp {
-  font-size: 0.7rem;
-  font-weight: 750;
-  letter-spacing: 0.09em;
-  line-height: 1.35;
+  max-width: 680px;
 }
 
 .eyebrow {
-  display: flex;
-  gap: 0.6rem;
-  align-items: center;
   margin: 0 0 1.4rem;
-  color: var(--muted);
-}
-
-.signal-dot {
-  width: 0.58rem;
-  height: 0.58rem;
-  border-radius: 50%;
-  background: var(--signal);
 }
 
 h1,
@@ -213,109 +209,96 @@ figure {
   margin-top: 0;
 }
 
+/* Display type: flyer weight. The second line of every headline is hollow. */
 h1,
 h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 500;
-  letter-spacing: -0.065em;
-  line-height: 0.96;
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.84;
+  text-transform: uppercase;
 }
 
 h1 {
-  max-width: 720px;
-  margin-bottom: 1.7rem;
-  font-size: clamp(3.25rem, 6.5vw, 5.5rem);
+  margin-bottom: 1.6rem;
+  font-size: clamp(3.4rem, 8vw, 7rem);
 }
 
-.hero h1 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-weight: 820;
-  letter-spacing: -0.085em;
-  line-height: 0.88;
-}
-
-h1 span {
-  color: var(--signal);
-  font-style: normal;
-  font-weight: 820;
-}
-
+h1 span,
 h2 span {
-  color: var(--forest);
-  font-style: italic;
-  font-weight: 400;
+  color: transparent;
+  -webkit-text-stroke: 0.025em var(--ink);
+  paint-order: stroke fill;
+}
+
+@supports not (-webkit-text-stroke: 1px black) {
+  h1 span,
+  h2 span {
+    color: inherit;
+  }
 }
 
 .hero-intro {
-  max-width: 32rem;
-  margin-bottom: 1.8rem;
-  color: var(--ink-soft);
-  font-size: clamp(1.05rem, 1.6vw, 1.24rem);
-  line-height: 1.55;
+  max-width: 30rem;
+  margin-bottom: 2rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.45;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.4rem;
+  gap: 1.25rem;
   align-items: center;
 }
 
 .button {
   display: inline-flex;
-  min-height: 3.15rem;
+  min-height: 3.2rem;
   align-items: center;
   justify-content: center;
-  padding: 0.78rem 1.2rem;
-  border: 1px solid var(--ink);
-  font-size: 0.88rem;
-  font-weight: 650;
+  padding: 0.8rem 1.4rem;
+  border: var(--rule) solid var(--ink);
   text-decoration: none;
-  transition: background-color 140ms ease, color 140ms ease;
+  transition: background-color 120ms linear, color 120ms linear;
 }
 
 .button-dark {
-  color: var(--paper);
+  color: var(--white);
   background: var(--ink);
 }
 
-.button-dark:hover {
-  color: var(--paper);
-  background: var(--forest);
-}
+.button-dark:hover,
 .button-dark:active {
-  color: var(--paper);
-  background: var(--signal);
+  color: var(--ink);
+  background: var(--white);
+  text-decoration: none;
 }
 
 .text-link {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: var(--ink);
-  font-size: 0.9rem;
-  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 
 .hero-signoff {
-  margin: 3.1rem 0 0;
-  color: var(--muted);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.12rem;
-  font-style: italic;
+  max-width: 22rem;
+  margin: 3rem 0 0;
+  padding-top: 0.8rem;
+  border-top: var(--rule) solid var(--ink);
 }
+
+/* The bear is a sticker. No frame, no tilt; the stamp on top of it is the second sticker. */
 .brand-figure {
-  width: min(100%, 410px);
-  align-self: center;
+  width: min(100%, 460px);
   margin: 0 auto;
 }
 
 .mascot-poster {
   position: relative;
-  padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid var(--ink);
-  background: var(--paper-deep);
-  transform: rotate(2deg);
 }
 
 .brand-bear {
@@ -326,122 +309,95 @@ h2 span {
   object-fit: contain;
 }
 
+.mascot-stamp,
+.agent-stamp {
+  border: var(--rule) solid var(--white);
+  font-family: var(--display);
+  text-transform: uppercase;
+}
+
 .mascot-stamp {
   position: absolute;
-  right: -0.7rem;
-  bottom: 14%;
-  padding: 0.7rem 0.9rem;
-  border: 3px solid var(--paper);
-  color: var(--paper);
-  background: var(--signal);
-  font-size: 0.82rem;
-  font-weight: 850;
-  letter-spacing: 0.08em;
-  line-height: 1.05;
-  transform: rotate(-6deg);
+  right: 0;
+  bottom: 8%;
+  padding: 0.6rem 0.8rem;
+  color: var(--orange);
+  background: var(--ink);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  transform: rotate(-8deg);
 }
 
 .brand-figure figcaption {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  margin-top: 1.5rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: var(--rule) solid var(--ink);
 }
 
 .brand-figure figcaption span:first-child {
-  color: var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.14rem;
-  font-style: italic;
+  font-size: 0.85rem;
 }
 
-.brand-figure figcaption span:last-child {
-  font-size: 0.72rem;
-}
-
-
+/* Manifesto: white sheet. */
 .manifesto {
-  padding-block: clamp(5rem, 11vw, 10rem) clamp(4rem, 8vw, 7rem);
-  border-top: 1px solid var(--line);
+  padding-block: clamp(5rem, 10vw, 8rem) 0;
 }
 
 .section-tag {
   display: flex;
   gap: 0.7rem;
   align-items: center;
-  margin-bottom: 2.5rem;
-  color: var(--muted);
-  text-transform: uppercase;
-}
-
-.section-tag span {
-  color: var(--signal);
+  margin-bottom: 1.25rem;
 }
 
 .manifesto-copy {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(250px, 0.64fr);
-  gap: clamp(2rem, 7vw, 7rem);
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 0.6fr);
+  gap: clamp(2rem, 6vw, 6rem);
   align-items: end;
 }
 
 h2 {
   margin-bottom: 0;
-  font-size: clamp(3.3rem, 7vw, 6.5rem);
+  font-size: clamp(3rem, 7vw, 6.5rem);
 }
 
 .manifesto-detail {
-  max-width: 470px;
-  padding-bottom: 0.5rem;
-  color: var(--ink-soft);
+  max-width: 440px;
+  padding-bottom: 0.4rem;
 }
 
 .manifesto-detail p:last-child {
   margin-bottom: 0;
 }
 
+/* Baustelle. Unfinished work is named in writing; the stripe says so without words. */
 .rule-line {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  margin-top: clamp(3rem, 7vw, 6rem);
+  height: 16px;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  background: repeating-linear-gradient(-45deg, var(--ink) 0 16px, var(--orange) 16px 32px);
 }
 
-.rule-line span {
-  display: block;
-  height: 3px;
-  background: var(--signal);
-}
-
-.rule-line span:nth-child(1) { width: 17%; }
-.rule-line span:nth-child(2) { width: 8%; background: var(--line); }
-.rule-line span:nth-child(3) { width: 34%; }
-.rule-line span:nth-child(4) { width: 13%; background: var(--line); }
-.rule-line span:nth-child(5) { flex: 1; }
-
+/* Work register: white sheet, 2px rules, the foundation row printed in orange. */
 .work-section {
   display: grid;
   grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.3fr);
-  gap: clamp(3rem, 9vw, 9rem);
-  padding-block: clamp(5rem, 10vw, 9rem);
-  border-top: 1px solid var(--line);
+  gap: clamp(3rem, 8vw, 8rem);
+  padding-block: clamp(5rem, 9vw, 8rem);
 }
 
 .work-heading {
   align-self: start;
 }
 
-.work-heading .section-tag {
-  margin-bottom: 3.3rem;
-}
-
 .work-heading h2 {
   max-width: 520px;
-  margin-bottom: 2rem;
-  font-size: clamp(3rem, 5.5vw, 5.4rem);
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.4rem, 3.8vw, 3.4rem);
 }
 
 .work-note {
@@ -452,7 +408,7 @@ h2 {
 
 .project-list {
   min-width: 0;
-  border-top: 1px solid var(--line);
+  border-top: var(--rule) solid var(--ink);
 }
 
 .project-row {
@@ -460,54 +416,50 @@ h2 {
   grid-template-columns: 2.4rem minmax(130px, 0.8fr) minmax(0, 1.5fr) auto;
   gap: 1rem;
   align-items: start;
-  padding: 1.55rem 0;
-  border-bottom: 1px solid var(--line);
+  padding: 1.4rem 0;
+  border-bottom: 2px solid var(--ink);
 }
 
 .project-foundation {
-  margin-left: -0.8rem;
-  padding-left: 0.8rem;
-  border-left: 3px solid var(--signal);
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  background: var(--orange);
 }
 
 .project-number {
-  padding-top: 0.2rem;
-  color: var(--signal);
-  font-variant-numeric: tabular-nums;
+  padding-top: 0.25rem;
 }
 
 .project-name h3 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.48rem;
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .project-name span {
   display: block;
-  margin-top: 0.38rem;
+  margin-top: 0.45rem;
   color: var(--muted);
-  font-size: 0.7rem;
-  letter-spacing: 0.045em;
-  line-height: 1.35;
 }
 
+.project-foundation .project-name span,
+.project-foundation .project-note {
+  color: var(--ink);
+}
 
 .project-row > p {
   margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.88rem;
-  line-height: 1.55;
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
 
 .project-row > a,
 .project-note {
   justify-self: end;
-  color: var(--ink);
-  font-size: 0.78rem;
-  font-weight: 650;
   white-space: nowrap;
 }
 
@@ -516,39 +468,28 @@ h2 {
   gap: 0.35rem;
   min-height: 44px;
   align-items: center;
-  white-space: nowrap;
+  text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-}
-
-
-.project-row > a:hover {
-  color: var(--signal);
-}
-
-.project-row > a span {
-  color: var(--signal);
+  text-underline-offset: 0.3em;
 }
 
 .project-note {
   max-width: 11rem;
   color: var(--muted);
-  font-size: 0.7rem;
-  font-weight: 500;
-  line-height: 1.4;
   text-align: right;
+  text-transform: none;
+  letter-spacing: 0.02em;
   white-space: normal;
 }
 
+/* Agent panel: the black sheet. */
 .agent-section {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr) 130px;
+  grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr) 140px;
   gap: clamp(2rem, 6vw, 5rem);
   align-items: center;
-  margin-block: clamp(4rem, 8vw, 7rem);
-  padding: clamp(2.25rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
-  color: var(--paper);
+  padding-block: clamp(4rem, 8vw, 7rem);
+  color: var(--white);
   background: var(--ink);
 }
 
@@ -559,61 +500,38 @@ h2 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--signal);
-  color: var(--paper);
-  font-size: clamp(0.72rem, 1.4vw, 0.94rem);
-  letter-spacing: 0.12em;
-  line-height: 1.9;
+  color: var(--ink);
+  background: var(--orange);
+  font-size: clamp(0.8rem, 1.4vw, 1rem);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
   transform: rotate(-5deg);
 }
 
 .agent-stamp span:nth-child(2) {
-  color: var(--paper);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 2.2em;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.04em;
-}
-
-.agent-copy .section-tag {
-  margin-bottom: 1.7rem;
-  color: var(--paper-deep);
-}
-
-.agent-copy .section-tag span {
-  color: var(--paper);
+  font-size: 2.6em;
+  line-height: 1;
 }
 
 .agent-copy h2 {
   margin-bottom: 1.5rem;
-  font-size: clamp(2.8rem, 5.7vw, 5.5rem);
+  font-size: clamp(2.6rem, 5.5vw, 5.5rem);
 }
 
-
 .agent-copy h2 span {
-  color: var(--paper);
+  -webkit-text-stroke-color: var(--white);
+}
+
+@supports not (-webkit-text-stroke: 1px black) {
+  .agent-copy h2 span {
+    color: var(--white);
+  }
 }
 
 .agent-copy > p:not(.section-tag) {
-  max-width: 39rem;
-  margin-bottom: 1.5rem;
-  color: var(--paper-deep);
-}
-
-
-.agent-copy .text-link {
-  color: var(--paper);
-}
-
-.agent-copy .text-link:hover,
-.agent-copy .text-link:active {
-  color: var(--paper);
-  text-decoration-color: var(--signal);
-}
-
-.agent-copy .text-link:focus-visible {
-  outline-color: var(--paper);
+  max-width: 38rem;
+  margin-bottom: 1.25rem;
+  color: var(--muted-on-ink);
 }
 
 .agent-side-note {
@@ -621,49 +539,68 @@ h2 {
   flex-direction: column;
   gap: 0.5rem;
   align-self: end;
-  padding-left: 1rem;
-  border-left: 2px solid var(--signal);
-  color: var(--paper-deep);
-  font-size: 0.67rem;
-  letter-spacing: 0.06em;
+  padding-top: 0.7rem;
+  border-top: var(--rule) solid var(--white);
+  color: var(--muted-on-ink);
 }
 
 .agent-side-note span:last-child {
   margin-top: 0.5rem;
-  color: var(--paper);
-  font-size: 0.67rem;
-  letter-spacing: 0;
+  color: var(--white);
+  text-transform: none;
+  letter-spacing: 0.02em;
 }
 
+/* Footer: white sheet. */
 .site-footer {
-  min-height: 150px;
-  gap: 2rem;
-  border-top: 1px solid var(--line);
+  min-height: 140px;
+  border-top: var(--rule) solid var(--ink);
 }
 
 .site-footer p {
   margin: 0;
   color: var(--muted);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.95rem;
-  font-style: italic;
 }
 
 .footer-link {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  font-size: 0.85rem;
-  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 
-.footer-link span {
-  color: var(--signal);
+/* Link states. Placed late so they beat the component-level underline rules above.
+   Hover thickens the bar to 3px; active snaps it closer. Ink on the orange planes, orange everywhere else. */
+.site-header nav a:hover,
+.site-header nav a:active,
+.project-row > a:hover,
+.project-row > a:active {
+  text-decoration-line: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: var(--rule);
+}
+
+.site-header nav a:active,
+.project-row > a:active {
+  text-underline-offset: 0.12em;
+}
+
+.hero a:hover,
+.hero a:active,
+.project-foundation a:hover,
+.project-foundation a:active {
+  text-decoration-color: var(--ink);
+}
+
+.button-dark:active {
+  transform: translateY(2px);
 }
 
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(290px, 0.85fr);
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
     gap: 2.5rem;
   }
 
@@ -681,7 +618,6 @@ h2 {
 
   .work-heading .section-tag {
     grid-column: 1 / -1;
-    margin-bottom: 1rem;
   }
 
   .work-heading h2 {
@@ -706,71 +642,66 @@ h2 {
   }
 
   body {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .site-header,
-  .site-footer,
   .hero,
   .manifesto,
   .work-section,
-  .agent-section {
-    width: min(calc(100% - 36px), var(--measure));
+  .agent-section,
+  .site-footer {
+    padding-inline: 18px;
   }
 
   .site-header {
     min-height: 0;
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: 1rem;
-    padding-block: 1rem;
+    padding-block: 0.75rem;
   }
 
   .wordmark {
     flex: none;
     gap: 0.45rem;
-    font-size: 0.82rem;
+    font-size: 0.78rem;
   }
 
   .wordmark-mark {
-    width: 1.8rem;
-    height: 1.8rem;
+    width: 1.9rem;
+    height: 1.9rem;
   }
 
   .site-header nav {
     gap: 0.35rem 0.9rem;
-    padding: 0;
-  }
-
-  .site-header nav a {
-    font-size: 0.72rem;
   }
 
   .hero {
-    min-height: 0;
     grid-template-columns: 1fr;
-    gap: 3rem;
-    padding-block: 4.5rem 5rem;
+    gap: 2.5rem;
+    padding-block: 3.5rem 4rem;
   }
 
-  .hero h1 {
-    font-size: clamp(3rem, 12vw, 4rem);
+  h1 {
+    font-size: clamp(3rem, 13vw, 4rem);
   }
-  .mascot-stamp {
-    right: 0;
+
+  .brand-figure {
+    width: min(100%, 320px);
   }
 
   .hero-signoff {
     margin-top: 2rem;
   }
 
-
   .manifesto-copy {
     grid-template-columns: 1fr;
-    gap: 1.7rem;
+    gap: 1.5rem;
   }
 
   h2 {
-    font-size: clamp(3.15rem, 13vw, 5rem);
+    font-size: clamp(2.8rem, 12vw, 4.5rem);
   }
 
   .manifesto-detail {
@@ -779,20 +710,21 @@ h2 {
 
   .work-heading {
     grid-template-columns: 1fr;
-    gap: 1.4rem;
-  }
-
-  .work-heading .section-tag {
-    margin-bottom: 0.4rem;
+    gap: 1rem;
   }
 
   .work-heading h2 {
-    font-size: clamp(3rem, 12vw, 4.6rem);
+    font-size: clamp(2.6rem, 11vw, 4rem);
   }
 
   .project-row {
     grid-template-columns: 1.7rem minmax(0, 1fr) auto;
     gap: 0.8rem;
+  }
+
+  .project-foundation {
+    margin-inline: -18px;
+    padding-inline: 18px;
   }
 
   .project-row > p {
@@ -816,7 +748,7 @@ h2 {
   }
 
   .agent-stamp {
-    width: 125px;
+    width: 140px;
     justify-self: end;
     grid-row: 2;
   }
@@ -824,26 +756,21 @@ h2 {
   .agent-side-note {
     grid-column: auto;
     grid-row: 3;
-    padding-left: 0.75rem;
   }
 
   .agent-copy h2 {
-    font-size: clamp(2.8rem, 11vw, 4rem);
+    font-size: clamp(2.6rem, 11vw, 3.8rem);
   }
 
   .site-footer {
     min-height: 0;
     flex-wrap: wrap;
     gap: 1.25rem 2rem;
-    padding-block: 1.7rem;
+    padding-block: 1.5rem;
   }
 
   .site-footer p {
     display: none;
-  }
-
-  .footer-link {
-    font-size: 0.76rem;
   }
 }
 

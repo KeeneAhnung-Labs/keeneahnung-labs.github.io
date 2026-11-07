@@ -1,18 +1,22 @@
 # KeeneAhnung Labs site direction
 
-Reading this as: an organization portfolio for open-source engineers and potential adopters, in a Berlin workshop-poster language, dial ENERGY 2 / RHYTHM 3 / MOTION 1.
+Reading this as: an organization portfolio for open-source engineers and potential adopters, in the language of a Berlin street poster and a die-cut sticker, dial ENERGY 3 / RHYTHM 3 / MOTION 2.
+
+## Character
+
+- **Type:** one grotesk family in two extreme weights, plus a monospace for the label layer. Display is Arial Black (system, no font download, no Google Fonts request from a privacy-minded lab), uppercase, tracking -0.03em, leading 0.84, so a headline reads like a flyer pasted on a lamppost. The second line of every headline is hollow (ink stroke, transparent fill): that is the house device. Body is Helvetica/Arial regular at 17px. Meta, tags, buttons, nav, captions and the two-language asides are monospace uppercase at 0.72rem with 0.08em tracking, like the fine print on a sticker sheet. Georgia is gone; italic serif was the undecided editorial default.
+- **Color:** three flat inks sampled from the bear mark itself: ink `#06111a`, orange `#f85800`, white `#f8f8f8`. Orange is the signature and it is used as a plane, not a tint: the hero sheet, the foundation row in the project register (the one row a visitor must find), the proof stamps, the hazard rule, and link underlines on white and ink. Orange text never appears small on white (3.1:1 fails); the only orange text is "Labs" in the black header bar, where it clears 5.8:1 and echoes the beanie. Ink on orange also clears 5.8:1. Focus rings follow the plane: orange on white, white on ink, ink on orange. The GitHub nav link carries an orange underline instead of orange text. Secondary text on white is `#4a5560`. No cream, no muted brick, no gray ramp.
+- **Space:** poster rhythm. Inside a group everything is slammed together (tag sits 0.6rem above its heading, headline leading 0.84, caption rules touch their text). Between groups the break is a change of plane (black bar, orange sheet, white sheet, black panel) with 5 to 8rem of padding, not an increase in margin. The page reads as four pasted sheets, not one scrolling column.
+- **Finish:** flat color planes with hard 3px ink rules. Radius 0 everywhere. No shadows, no gradients, no transparency, no rotation except the two stamps. Stamps carry a 3px white border, the die-cut outline the bear mark already has, so they read as stickers on the sheet. The single decorative rule under the manifesto is an orange/ink hazard stripe: the city is always under construction, and the lab says in writing which parts of its work are too.
 
 ## Identity
 
-- **Personality:** technically exact, candid about unfinished work, dry confidence, Berlin-born without turning local identity into costume.
-- **Palette:** warm paper (`#f3eee4`) and ink (`#191b19`) make the page feel like a printed engineering note. Forest (`#27483b`) separates the foundation and security posture from neutral copy. Signal orange (`#a33d22`) marks the point where a request meets a permission boundary. The OpenSchild agent section uses an ink field to group its access-control story and distinguish it from the project register.
-- **Brand mark:** use the supplied 1024px transparent bear PNG in the hero, header, footer, and favicon. Its black-and-white silhouette and orange beanie stay legible against the paper palette. The square orange stamp echoes the house line without inventing a mascot or logo.
-- **Typography:** a heavy system sans sets the house line like a Berlin workshop sign. Georgia stays in editorial supporting copy. Project labels use readable 11px sans text for quick scanning.
-- **Composition:** the hero pairs the official bear mark with the exact company motto. A proof-led manifesto and project register lead to a dark, distinct OpenSchild boundary panel.
-- **Work index:** project names, scope, source status, and source action stay aligned so visitors can compare projects without opening each repository.
-- **Motif:** the bear and a square orange proof stamp carry the company’s self-aware confidence. Orange marks the motto and important boundaries, not generic AI energy.
-- **Motion:** no entrance choreography or auto-play. Hover and focus feedback only; reduced-motion preferences are honored.
-- **Theme:** light paper is the deliberate default because this is a public editorial portfolio, not a developer console. No toggle is needed for this fixed visual direction.
+- **Personality:** technically exact, candid about unfinished work, dry confidence, Berlin-born without turning local identity into costume. The pun in the name (keine Ahnung) is the tone: loud about standards, modest about itself.
+- **Brand mark:** the supplied 1024px transparent bear PNG sits unframed and large on the orange sheet, in the black header bar, in the footer, and as favicon. Its white die-cut outline is the reason stamps get a white border too.
+- **Composition:** black header bar, orange hero sheet with the bear and the motto, white manifesto with the hazard rule, white project register with the foundation row printed in orange, black agent panel with an orange stamp, white footer.
+- **Work index:** project names, scope, source status, and source action stay aligned in one register with 2px rules so visitors can compare projects without opening each repository.
+- **Motion:** GSAP (jsdelivr, 3.15, deferred) runs four gestures, each literal to the poster motif and each once: type pastes onto the hero sheet (staggered fade-up on first paint), the bear sticker gets slapped on (scale-down with a small overshoot), stamps land (scale 1.8 to 1 with the rotation settling), the hazard tape unrolls (scaleX from the left). Sections below the fold reveal once on entering the viewport. Lenis (unpkg, 1.3.27) smooths wheel scrolling so the sheets pass like a poster wall. Nothing loops or auto-plays. Both libraries are third-party requests, accepted by the owner; both are skipped under prefers-reduced-motion, and the page is complete without JavaScript because every pre-animation state is set at runtime. Hover and focus feedback stay orange underline and orange outline.
+- **Theme:** white is the deliberate default; the planes carry the contrast. No toggle.
 - **Links:** arrows appear only on outbound source links, where they distinguish an external destination from the in-page navigation.
 
 ## Content rules
@@ -23,4 +27,4 @@ Reading this as: an organization portfolio for open-source engineers and potenti
 
 ## Dials
 
-ENERGY 2 / RHYTHM 3 / MOTION 1.
+ENERGY 3 / RHYTHM 3 / MOTION 2.

@@ -20,6 +20,6 @@ GitHub Pages serves the organization site at <https://keeneahnung-labs.github.io
 
 ## Content notes
 
-- `index.html` is the page entry point; no build step or third-party scripts.
+- `index.html` is the page entry point; no build step. Motion loads GSAP from jsdelivr and Lenis from unpkg; `assets/motion.js` holds the animation choreography.
 - `DESIGN.md` records the visual direction and content guardrails.
 - OpenSchild is included from the local project README. Its public GitHub URL was unavailable during drafting, so no broken source link is published.
