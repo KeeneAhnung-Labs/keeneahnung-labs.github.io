@@ -34,6 +34,44 @@
     });
   }, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
 
+  // Hover: the orange sheet gets pasted onto the row under the cursor (scaleX from the left) and peeled off the rest.
+  // overwrite "auto" only kills competing --sheet tweens, so a row's entry reveal still finishes.
+  var list = document.querySelector(".project-list");
+  if (list && matchMedia("(hover: hover)").matches) {
+    var rows = list.querySelectorAll(".project-row");
+    var home = list.querySelector(".project-foundation");
+    var paste = function (target) {
+      rows.forEach(function (row) {
+        var on = row === target;
+        g.to(row, { "--sheet": on ? 1 : 0, duration: on ? 0.35 : 0.2, ease: land, overwrite: "auto" });
+      });
+    };
+    rows.forEach(function (row) {
+      row.addEventListener("pointerenter", function () { paste(row); });
+    });
+    list.addEventListener("pointerleave", function () { paste(home); });
+  }
+
+  // Hover on the agent stamp: the words drop off, the bot sticker gets slapped on full size and the stamp straightens.
+  // The bot's lift to the stamp's centre is measured at rest, so it holds when the layout changes size.
+  var stamp = document.querySelector(".agent-stamp");
+  var bot = stamp && stamp.querySelector(".agent-stamp-bot");
+  if (bot && matchMedia("(hover: hover)").matches) {
+    var lift = function () {
+      var s = stamp.getBoundingClientRect(), b = bot.getBoundingClientRect();
+      return (s.top + s.height / 2) - (b.top + b.height / 2);
+    };
+    var flip = g.timeline({ paused: true, defaults: { ease: land } })
+      .to(stamp.querySelectorAll("span"), { opacity: 0, y: 14, duration: 0.18, stagger: 0.03 }, 0)
+      .to(bot, { y: lift, scale: 3.2, duration: 0.4, ease: slap }, 0.06)
+      .to(stamp, { rotate: 0, duration: 0.3 }, 0);
+    stamp.addEventListener("pointerenter", function () {
+      if (flip.progress() === 0) flip.invalidate();
+      flip.play();
+    });
+    stamp.addEventListener("pointerleave", function () { flip.reverse(); });
+  }
+
   reveals.forEach(function (r) {
     var els = document.querySelectorAll(r.sel);
     g.set(els, r.from);

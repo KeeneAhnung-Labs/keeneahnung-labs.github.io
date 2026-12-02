@@ -415,12 +415,24 @@ h2 {
   align-items: start;
   padding: 1.4rem 0;
   border-bottom: 2px solid var(--ink);
+  position: relative;
+  isolation: isolate;
+  --sheet: 0;
+}
+
+/* The orange sheet sits behind the row and bleeds past it. --sheet (0 to 1) is how much of it is pasted on. */
+.project-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -1rem;
+  z-index: -1;
+  background: var(--orange);
+  transform: scaleX(var(--sheet));
+  transform-origin: 0 50%;
 }
 
 .project-foundation {
-  margin-inline: -1rem;
-  padding-inline: 1rem;
-  background: var(--orange);
+  --sheet: 1;
 }
 
 .project-number {
@@ -453,18 +465,15 @@ h2 {
   line-height: 1.45;
 }
 
-/* Hover: the orange sheet follows the cursor. 01 gives it up while another row holds it. */
-.project-row {
-  transition: background-color 160ms linear, box-shadow 160ms linear;
-}
-
+/* Hover: the sheet moves to the row under the cursor; 01 gets it back when the cursor leaves.
+   This is the static fallback; motion.js animates --sheet inline when GSAP runs. */
 .project-name span {
   transition: color 160ms linear;
 }
 
 @media (hover: hover) {
   .project-list:hover .project-row:not(:hover) {
-    background: transparent;
+    --sheet: 0;
   }
 
   .project-list:hover .project-row:not(:hover) .project-name span {
@@ -472,12 +481,7 @@ h2 {
   }
 
   .project-row:hover {
-    background: var(--orange);
-  }
-
-  /* Bleed like 01 without shifting the layout; 01 already bleeds via its margin. */
-  .project-row:not(.project-foundation):hover {
-    box-shadow: -1rem 0 0 var(--orange), 1rem 0 0 var(--orange);
+    --sheet: 1;
   }
 
   .project-row:hover .project-name span {
@@ -725,9 +729,8 @@ h2 {
     gap: 0.8rem;
   }
 
-  .project-foundation {
-    margin-inline: -18px;
-    padding-inline: 18px;
+  .project-row::before {
+    inset: 0 -18px;
   }
 
   .project-row > p {
