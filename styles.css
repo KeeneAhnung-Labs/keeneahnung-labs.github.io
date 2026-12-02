@@ -138,8 +138,6 @@ a:active {
 .section-tag,
 .project-name span,
 .project-number,
-.project-row > a,
-.project-note,
 .agent-side-note,
 .button,
 .text-link,
@@ -177,8 +175,7 @@ a:active {
 }
 
 /* Orange planes: an orange ring would vanish, so the ring turns ink. */
-.hero a:focus-visible,
-.project-foundation a:focus-visible {
+.hero a:focus-visible {
   outline-color: var(--ink);
 }
 
@@ -413,7 +410,7 @@ h2 {
 
 .project-row {
   display: grid;
-  grid-template-columns: 2.4rem minmax(130px, 0.8fr) minmax(0, 1.5fr) auto;
+  grid-template-columns: 2.4rem minmax(130px, 0.8fr) minmax(0, 1.5fr);
   gap: 1rem;
   align-items: start;
   padding: 1.4rem 0;
@@ -446,8 +443,7 @@ h2 {
   color: var(--muted);
 }
 
-.project-foundation .project-name span,
-.project-foundation .project-note {
+.project-foundation .project-name span {
   color: var(--ink);
 }
 
@@ -455,31 +451,6 @@ h2 {
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.45;
-}
-
-.project-row > a,
-.project-note {
-  justify-self: end;
-  white-space: nowrap;
-}
-
-.project-row > a {
-  display: inline-flex;
-  gap: 0.35rem;
-  min-height: 44px;
-  align-items: center;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
-}
-
-.project-note {
-  max-width: 11rem;
-  color: var(--muted);
-  text-align: right;
-  text-transform: none;
-  letter-spacing: 0.02em;
-  white-space: normal;
 }
 
 /* Agent panel: the black sheet. */
@@ -574,23 +545,18 @@ h2 {
 /* Link states. Placed late so they beat the component-level underline rules above.
    Hover thickens the bar to 3px; active snaps it closer. Ink on the orange planes, orange everywhere else. */
 .site-header nav a:hover,
-.site-header nav a:active,
-.project-row > a:hover,
-.project-row > a:active {
+.site-header nav a:active {
   text-decoration-line: underline;
   text-decoration-color: var(--orange);
   text-decoration-thickness: var(--rule);
 }
 
-.site-header nav a:active,
-.project-row > a:active {
+.site-header nav a:active {
   text-underline-offset: 0.12em;
 }
 
 .hero a:hover,
-.hero a:active,
-.project-foundation a:hover,
-.project-foundation a:active {
+.hero a:active {
   text-decoration-color: var(--ink);
 }
 
@@ -718,7 +684,7 @@ h2 {
   }
 
   .project-row {
-    grid-template-columns: 1.7rem minmax(0, 1fr) auto;
+    grid-template-columns: 1.7rem minmax(0, 1fr);
     gap: 0.8rem;
   }
 
@@ -729,17 +695,6 @@ h2 {
 
   .project-row > p {
     grid-column: 2 / -1;
-  }
-
-  .project-row > a,
-  .project-note {
-    grid-column: 2 / -1;
-    justify-self: start;
-    text-align: left;
-  }
-
-  .project-note {
-    max-width: none;
   }
 
   .agent-section {
