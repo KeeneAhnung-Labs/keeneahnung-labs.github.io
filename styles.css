@@ -453,6 +453,38 @@ h2 {
   line-height: 1.45;
 }
 
+/* Hover: the orange sheet follows the cursor. 01 gives it up while another row holds it. */
+.project-row {
+  transition: background-color 160ms linear, box-shadow 160ms linear;
+}
+
+.project-name span {
+  transition: color 160ms linear;
+}
+
+@media (hover: hover) {
+  .project-list:hover .project-row:not(:hover) {
+    background: transparent;
+  }
+
+  .project-list:hover .project-row:not(:hover) .project-name span {
+    color: var(--muted);
+  }
+
+  .project-row:hover {
+    background: var(--orange);
+  }
+
+  /* Bleed like 01 without shifting the layout; 01 already bleeds via its margin. */
+  .project-row:not(.project-foundation):hover {
+    box-shadow: -1rem 0 0 var(--orange), 1rem 0 0 var(--orange);
+  }
+
+  .project-row:hover .project-name span {
+    color: var(--ink);
+  }
+}
+
 /* Agent panel: the black sheet. */
 .agent-section {
   display: grid;
