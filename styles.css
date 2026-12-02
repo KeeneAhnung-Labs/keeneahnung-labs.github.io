@@ -479,7 +479,12 @@ h2 {
   transform: rotate(-5deg);
 }
 
-.agent-stamp span:nth-child(2) {
+.agent-stamp-bot {
+  width: 2.6em;
+  margin-bottom: 0.5em;
+}
+
+.agent-stamp span:nth-of-type(2) {
   font-size: 2.6em;
   line-height: 1;
 }
