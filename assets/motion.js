@@ -72,6 +72,19 @@
     stamp.addEventListener("pointerleave", function () { flip.reverse(); });
   }
 
+  // Hover on the bear: one slow "sup" nod (dip, then tilt back up) while the GUTER CODE sticker spins once.
+  // A nod plays to the end before another can start, so sweeping the cursor across does not stutter.
+  var poster = document.querySelector(".mascot-poster");
+  if (poster && matchMedia("(hover: hover)").matches) {
+    var nod = g.timeline({ paused: true })
+      .to(".brand-bear", { y: 12, rotate: 4, duration: 0.28, ease: "power2.out" })
+      .to(".brand-bear", { y: 0, rotate: 0, duration: 0.6, ease: slap })
+      .to(".mascot-stamp", { rotate: "+=360", duration: 0.55, ease: land }, 0.1);
+    poster.addEventListener("pointerenter", function () {
+      if (!nod.isActive()) nod.restart();
+    });
+  }
+
   reveals.forEach(function (r) {
     var els = document.querySelectorAll(r.sel);
     g.set(els, r.from);
