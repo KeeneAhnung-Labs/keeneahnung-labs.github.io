@@ -23,3 +23,7 @@ GitHub Pages serves the organization site at <https://keeneahnung-labs.github.io
 - `index.html` is the page entry point; no build step. Motion loads GSAP from jsdelivr and Lenis from unpkg; `assets/motion.js` holds the animation choreography.
 - `DESIGN.md` records the visual direction and content guardrails.
 - OpenSchild is included from the local project README. Its public GitHub URL was unavailable during drafting, so no broken source link is published.
+
+## License
+
+EUPL-1.2 (European Union Public Licence v. 1.2), the house licence for all KeeneAhnung-Labs repos. See [LICENSE](LICENSE). The licence gives no right to the KeeneAhnung Labs name or logo (`assets/keeneahnung-labs.png`). GSAP and Lenis are loaded from CDNs under their own licences and are not covered by this one.
