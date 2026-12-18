@@ -1,21 +1,13 @@
 // Motion for the poster sheets. Three gestures, each literal to the motif (see DESIGN.md):
 // type pastes onto the sheet, stickers get slapped on, stamps land, hazard tape unrolls.
-// Every state is set here at runtime, so without JavaScript or under reduced motion the page is already complete.
+// The hero intro is CSS (styles.css) so it starts with the first paint. Everything here sets its own start state
+// at runtime, so without JavaScript or under reduced motion the page is already complete.
 (function () {
   var g = window.gsap;
   if (!g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var slap = "back.out(1.4)";
   var land = "power4.out";
-
-  g.set(".hero-copy > *", { opacity: 0, y: 28 });
-  g.set(".brand-bear", { opacity: 0, scale: 1.12, rotate: -4 });
-  g.set(".mascot-stamp", { opacity: 0, scale: 1.8, rotate: -30 });
-
-  g.timeline({ defaults: { ease: land } })
-    .to(".hero-copy > *", { opacity: 1, y: 0, duration: 0.5, stagger: 0.07 })
-    .to(".brand-bear", { opacity: 1, scale: 1, rotate: 0, duration: 0.45, ease: slap }, "-=0.35")
-    .to(".mascot-stamp", { opacity: 1, scale: 1, rotate: -8, duration: 0.3 }, "-=0.05");
 
   // Each sheet below the fold reveals once, when it enters the viewport. Nothing loops.
   var reveals = [
@@ -26,10 +18,12 @@
   ];
 
   var io = new IntersectionObserver(function (entries) {
+    // Stagger only what arrives together: a row scrolled in on its own starts at once.
+    var together = 0;
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
       var el = entry.target;
-      g.to(el, Object.assign({ ease: land, delay: el._motionDelay || 0 }, el._motionTo));
+      g.to(el, Object.assign({ ease: land, delay: el._stagger ? el._stagger * together++ : 0 }, el._motionTo));
       io.unobserve(el);
     });
   }, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
@@ -43,7 +37,7 @@
     var paste = function (target) {
       rows.forEach(function (row) {
         var on = row === target;
-        g.to(row, { "--sheet": on ? 1 : 0, duration: on ? 0.35 : 0.2, ease: land, overwrite: "auto" });
+        g.to(row, { "--sheet": on ? 1 : 0, duration: on ? 0.22 : 0.16, ease: land, overwrite: "auto" });
       });
     };
     rows.forEach(function (row) {
@@ -67,9 +61,10 @@
       .to(stamp, { rotate: 0, duration: 0.3 }, 0);
     stamp.addEventListener("pointerenter", function () {
       if (flip.progress() === 0) flip.invalidate();
-      flip.play();
+      flip.timeScale(1).play();
     });
-    stamp.addEventListener("pointerleave", function () { flip.reverse(); });
+    // Leaving is quicker than arriving.
+    stamp.addEventListener("pointerleave", function () { flip.timeScale(1.6).reverse(); });
   }
 
   // Hover on the bear: one slow "sup" nod (dip, then tilt back up) while the GUTER CODE sticker spins once.
@@ -88,9 +83,9 @@
   reveals.forEach(function (r) {
     var els = document.querySelectorAll(r.sel);
     g.set(els, r.from);
-    els.forEach(function (el, i) {
+    els.forEach(function (el) {
       el._motionTo = r.to;
-      el._motionDelay = (r.stagger || 0) * i;
+      el._stagger = r.stagger;
       io.observe(el);
     });
   });
