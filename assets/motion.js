@@ -11,7 +11,7 @@
 
   // Each sheet below the fold reveals once, when it enters the viewport. Nothing loops.
   var reveals = [
-    { sel: ".manifesto h2, .work-heading h2, .agent-copy h2", from: { opacity: 0, y: 36 }, to: { opacity: 1, y: 0, duration: 0.55 } },
+    { sel: "h2", from: { opacity: 0, y: 36 }, to: { opacity: 1, y: 0, duration: 0.55 } },
     { sel: ".project-row", from: { opacity: 0, x: -24 }, to: { opacity: 1, x: 0, duration: 0.4 }, stagger: 0.08 },
     { sel: ".rule-line", from: { scaleX: 0, transformOrigin: "0 50%" }, to: { scaleX: 1, duration: 0.8 } },
     { sel: ".agent-stamp", from: { opacity: 0, scale: 1.8, rotate: -30 }, to: { opacity: 1, scale: 1, rotate: -5, duration: 0.35 } }
@@ -30,10 +30,10 @@
 
   // Hover: the orange sheet gets pasted onto the row under the cursor (scaleX from the left) and peeled off the rest.
   // overwrite "auto" only kills competing --sheet tweens, so a row's entry reveal still finishes.
-  var list = document.querySelector(".project-list");
-  if (list && matchMedia("(hover: hover)").matches) {
+  // Only the offer register has a home row; in the projects register the sheet just peels off.
+  if (matchMedia("(hover: hover)").matches) document.querySelectorAll(".project-list").forEach(function (list) {
     var rows = list.querySelectorAll(".project-row");
-    var home = list.querySelector(".project-foundation");
+    var home = list.querySelector(".project-lead");
     var paste = function (target) {
       rows.forEach(function (row) {
         var on = row === target;
@@ -44,7 +44,7 @@
       row.addEventListener("pointerenter", function () { paste(row); });
     });
     list.addEventListener("pointerleave", function () { paste(home); });
-  }
+  });
 
   // Hover on the agent stamp: the words drop off, the bot sticker gets slapped on full size and the stamp straightens.
   // The bot's lift to the stamp's centre is measured at rest, so it holds when the layout changes size.

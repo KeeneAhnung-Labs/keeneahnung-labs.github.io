@@ -79,9 +79,11 @@ a:active {
 /* Full-bleed planes: every sheet runs edge to edge, content sits inside the measure. */
 .site-header,
 .hero,
+.problem,
 .manifesto,
 .work-section,
 .agent-section,
+.start-section,
 .site-footer {
   padding-inline: max(32px, calc((100% - var(--measure)) / 2));
 }
@@ -175,7 +177,8 @@ a:active {
 }
 
 /* Orange planes: an orange ring would vanish, so the ring turns ink. */
-.hero a:focus-visible {
+.hero a:focus-visible,
+.start-section a:focus-visible {
   outline-color: var(--ink);
 }
 
@@ -218,7 +221,8 @@ h2 {
 
 h1 {
   margin-bottom: 1.6rem;
-  font-size: clamp(3.4rem, 8vw, 7rem);
+  /* Sized so REGULATED, the longest word, stays inside the copy column. */
+  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
 }
 
 h1 span,
@@ -339,6 +343,35 @@ h2 span {
   font-size: 0.85rem;
 }
 
+/* Problem: white sheet, closed by the three audiences in one ruled row. */
+.problem {
+  padding-block: clamp(5rem, 10vw, 8rem) 0;
+}
+
+.problem h2 {
+  font-size: clamp(2.6rem, 6vw, 5.4rem);
+}
+
+.audience {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin: clamp(3rem, 6vw, 5rem) 0 0;
+  padding: 1.4rem 0;
+  border-block: var(--rule) solid var(--ink);
+  list-style: none;
+}
+
+.audience strong {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
 /* Manifesto: white sheet. */
 .manifesto {
   padding-block: clamp(5rem, 10vw, 8rem) 0;
@@ -379,7 +412,7 @@ h2 {
   background: repeating-linear-gradient(-45deg, var(--ink) 0 16px, var(--orange) 16px 32px);
 }
 
-/* Work register: white sheet, 2px rules, the foundation row printed in orange. */
+/* Registers (offer and projects): white sheet, 2px rules, the lead product row printed in orange. */
 .work-section {
   display: grid;
   grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.3fr);
@@ -432,7 +465,7 @@ h2 {
   transform-origin: 0 50%;
 }
 
-.project-foundation {
+.project-lead {
   --sheet: 1;
 }
 
@@ -456,7 +489,7 @@ h2 {
   color: var(--muted);
 }
 
-.project-foundation .project-name span {
+.project-lead .project-name span {
   color: var(--ink);
 }
 
@@ -466,7 +499,7 @@ h2 {
   line-height: 1.45;
 }
 
-/* Hover: the sheet moves to the row under the cursor; 01 gets it back when the cursor leaves.
+/* Hover: the sheet moves to the row under the cursor; the lead row gets it back when the cursor leaves.
    This is the static fallback; motion.js animates --sheet inline when GSAP runs. */
 .project-name span {
   transition: color 160ms linear;
@@ -564,6 +597,22 @@ h2 {
   letter-spacing: 0.02em;
 }
 
+/* First step: the second orange sheet, closing what the hero opened. */
+.start-section {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  color: var(--ink);
+  background: var(--orange);
+}
+
+.start-section h2 {
+  margin-bottom: 1.6rem;
+}
+
+.start-section > p:not(.section-tag) {
+  max-width: 34rem;
+  margin-bottom: 2rem;
+}
+
 /* Footer: white sheet. */
 .site-footer {
   min-height: 140px;
@@ -598,7 +647,9 @@ h2 {
 }
 
 .hero a:hover,
-.hero a:active {
+.hero a:active,
+.start-section a:hover,
+.start-section a:active {
   text-decoration-color: var(--ink);
 }
 
@@ -655,9 +706,11 @@ h2 {
 
   .site-header,
   .hero,
+  .problem,
   .manifesto,
   .work-section,
   .agent-section,
+  .start-section,
   .site-footer {
     padding-inline: 18px;
   }
@@ -692,7 +745,7 @@ h2 {
   }
 
   h1 {
-    font-size: clamp(3rem, 13vw, 4rem);
+    font-size: clamp(2.6rem, 13vw, 4rem);
   }
 
   .brand-figure {
@@ -710,6 +763,15 @@ h2 {
 
   h2 {
     font-size: clamp(2.8rem, 12vw, 4.5rem);
+  }
+
+  .problem h2 {
+    font-size: clamp(2.4rem, 11vw, 4rem);
+  }
+
+  .audience {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
   }
 
   .manifesto-detail {
